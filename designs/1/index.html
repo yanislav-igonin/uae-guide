@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ОАЭ: что посмотреть и куда съездить</title>
+<meta name="description" content="Гайд по ОАЭ: места по типам активностей, время на месте, дорога из Дубая, сезон и цены.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@500;600;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap&subset=cyrillic" rel="stylesheet">
+<meta name="theme-color" content="#e6e7dc">
+
+<link rel="stylesheet" href="style.css?v=1796066892">
+</head>
+<body>
+<header class="site-head">
+  <div class="sheet">
+  <div class="sheet-title">
+    <p class="sheet-no">Лист 1</p>
+    <h1 class="site-title">Объединённые Арабские Эмираты</h1>
+    <p class="site-sub">Атлас поездок: <span id="count"></span> мест в семи эмиратах, от вечерней прогулки до двух ночей в Лиуа.</p>
+  </div>
+  <svg class="sheet-map" viewBox="0 0 550 390" role="img" aria-label="Схема ОАЭ: побережье Залива, Дубай, Абу-Даби, Аль-Айн, Фуджейра">
+    <rect width="550" height="390" fill="#c4dbe2"/>
+    <path d="M0 300 C70 286 120 300 160 296 M0 330 C90 320 150 336 230 330" fill="none" stroke="#9cc0cc" stroke-width="2"/>
+    <path fill="#ecebdf" stroke="#2b6690" stroke-width="2.5" d="M0 226 L10 210 L60 222 L110 236 L150 250 L210 236 L250 230 L287 204 L310 190 L335 166 L353 151 L363 142 L380 123 L388 114 L395 109 L407 95 L425 82 L444 71 L458 50 L468 30 L485 6 L496 6 L492 40 L480 75 L477 90 L485 138 L487 156 L500 185 L525 215 L550 252 L550 390 L0 390 Z"/>
+    <path d="M150 392 C180 340 230 300 300 300 C360 300 410 330 430 392 Z M40 392 C60 360 110 350 150 392 Z" fill="#e3c88f"/>
+    <path d="M458 50 L456 120 L452 205 L430 250 L390 270 L330 300 L250 340 L200 388" fill="none" stroke="#5b6a73" stroke-width="2" stroke-dasharray="7 5"/>
+    <path d="M110 238 L287 210 L370 130 L444 76 M287 210 L425 232 L372 135 M380 125 L485 140" fill="none" stroke="#be2a25" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M287 210 L232 338" fill="none" stroke="#be2a25" stroke-width="3" stroke-dasharray="9 6"/>
+    <g fill="#fff" stroke="#1e2c36" stroke-width="3">
+      <rect x="361" y="121" width="16" height="16"/>
+      <circle cx="287" cy="210" r="8"/><circle cx="425" cy="232" r="7"/><circle cx="485" cy="140" r="7"/><circle cx="444" cy="76" r="7"/><circle cx="232" cy="338" r="7"/>
+    </g>
+    <g font-family="Fira Sans Extra Condensed, sans-serif" font-weight="600" font-size="34" fill="#1e2c36">
+      <text x="330" y="112" text-anchor="end">Дубай</text>
+      <text x="270" y="250" text-anchor="end">Абу-Даби</text>
+      <text x="408" y="270" text-anchor="middle">Аль-Айн</text>
+      <text x="226" y="378" text-anchor="middle">Лиуа</text>
+    </g>
+    <text x="150" y="120" font-family="PT Serif, serif" font-style="italic" font-size="34" fill="#2b6690" letter-spacing="3">Залив</text>
+    <g transform="translate(22 30)" font-family="Fira Sans Extra Condensed, sans-serif" font-size="22" fill="#1e2c36">
+      <rect width="100" height="9" fill="#1e2c36"/><rect x="25" width="25" height="9" fill="#fff"/><rect x="75" width="25" height="9" fill="#fff"/>
+      <rect width="100" height="9" fill="none" stroke="#1e2c36" stroke-width="2"/>
+      <text y="34">0</text><text x="100" y="34" text-anchor="middle">100 км</text>
+    </g>
+  </svg>
+</div>
+
+  <nav class="tabs" aria-label="Главное">
+    <a href="#/" data-tab="c">Места</a>
+    <a href="#/tldr" data-tab="tldr">Коротко</a>
+    <a href="#/trips" data-tab="trips">Поездки</a>
+    <a href="#/g" data-tab="g">Гайды</a>
+  </nav>
+</header>
+<main id="app"><p class="loading">Загружаю...</p></main>
+<footer class="site-foot"><p>Данные проверены 30.11.2026. Цены и режим работы меняются, сверяйтесь с официальными сайтами.</p></footer>
+<script>window.DATA_URL = "../../data.json";</script>
+<script src="../../app.js?v=1796066892" defer></script>
+</body>
+</html>

@@ -1,0 +1,458 @@
+/* Variant 1: Old road atlas. Gulf road map sheet, 1970s-80s print. */
+:root {
+  --paper: #e6e7dc;      /* sabkha-white map paper */
+  --sheet: #f2f2ea;      /* lighter panel paper */
+  --sabkha: #cfd0c4;     /* salt-flat grey */
+  --sea: #2b6690;        /* Gulf blue */
+  --shallow: #c4dbe2;    /* shallow water tint */
+  --dune: #c68a2e;       /* dune ochre */
+  --dune-l: #e3c88f;
+  --road: #be2a25;       /* road red */
+  --oasis: #5f7a43;      /* palm-grove green, reserves only */
+  --ink: #1e2c36;        /* blue-black print ink */
+  --ink-2: #4c5a63;
+  --cond: "Fira Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --serif: "PT Serif", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 16px/1.55 var(--serif);
+  background-color: var(--paper);
+  /* contour lines over a faint survey grid */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cg fill='none' stroke='%23c68a2e' stroke-opacity='.32' stroke-width='1'%3E%3Cg transform='translate(95 110)'%3E%3Cpath id='a' vector-effect='non-scaling-stroke' d='M-70 0C-72-34-30-58 8-50S78-18 70 14 28 62-8 56-68 32-70 0Z'/%3E%3Cuse href='%23a' transform='scale(.78)'/%3E%3Cuse href='%23a' transform='translate(6 -3) scale(.55)'/%3E%3Cuse href='%23a' transform='translate(10 -6) scale(.32)'/%3E%3C/g%3E%3Cg transform='translate(262 250) rotate(-28)'%3E%3Cpath id='b' vector-effect='non-scaling-stroke' d='M-80 6C-78-30-34-40 0-36S84-30 82 2 40 44 0 40-82 40-80 6Z'/%3E%3Cuse href='%23b' transform='scale(.72)'/%3E%3Cuse href='%23b' transform='translate(-8 2) scale(.44)'/%3E%3C/g%3E%3Cpath d='M0 330C60 318 120 344 180 332S300 318 360 330M0 20C80 6 150 36 230 22S330 10 360 20'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(90deg, rgba(43,102,144,.10) 1px, transparent 1px),
+    linear-gradient(rgba(43,102,144,.10) 1px, transparent 1px);
+  background-size: 360px 360px, 120px 120px, 120px 120px;
+}
+.site-head, #app, .site-foot { max-width: 760px; margin: 0 auto; }
+
+a { color: var(--sea); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- Sheet header: atlas title block + key map ---------- */
+.site-head { padding: 12px 12px 0; }
+.sheet {
+  display: grid;
+  grid-template-columns: 1fr 44%;
+  gap: 12px;
+  align-items: start;
+  padding: 12px;
+  background: var(--sheet);
+  border: 1px solid var(--ink);
+  box-shadow: 0 0 0 4px var(--sheet), 0 0 0 5px var(--ink);
+  margin: 5px 5px 0;
+}
+.sheet-no {
+  margin: 0 0 6px;
+  display: inline-block;
+  font: 600 13px/1 var(--cond);
+  letter-spacing: .04em;
+  color: var(--sheet);
+  background: var(--sea);
+  padding: 3px 6px 4px;
+}
+.site-title {
+  margin: 0;
+  font: 800 29px/.98 var(--cond);
+  letter-spacing: -.005em;
+  color: var(--ink);
+}
+.site-sub {
+  margin: 8px 0 0;
+  font: italic 14px/1.4 var(--serif);
+  color: var(--ink-2);
+}
+#count { font: 800 17px/1 var(--cond); font-style: normal; color: var(--road); }
+.sheet-map { display: block; width: 100%; height: auto; border: 1.5px solid var(--ink); }
+
+/* Top tabs: folded-map panel strip */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 14px 0 0;
+  border: 1.5px solid var(--ink);
+  border-bottom: 0;
+  background: var(--sheet);
+}
+.tabs a {
+  padding: 9px 2px 8px;
+  text-align: center;
+  font: 600 17px/1 var(--cond);
+  color: var(--ink);
+  text-decoration: none;
+  border-left: 1px solid var(--sabkha);
+}
+.tabs a:first-child { border-left: 0; }
+.tabs a[aria-current] { background: var(--ink); color: var(--sheet); }
+
+main#app { padding: 0 12px 24px; }
+.loading, .error { padding: 24px 0; font-style: italic; }
+
+/* ---------- Sticky legend strip (categories) ---------- */
+.cats {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+  border-top-width: 3px;
+  margin: 0 0 4px;
+}
+.cats::-webkit-scrollbar { display: none; }
+.cats a {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 11px 11px;
+  font: 500 16px/1 var(--cond);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  border-right: 1px solid var(--sabkha);
+}
+.cats a span { font-size: 15px; color: transparent; text-shadow: 0 0 0 var(--sea); }
+.cats a[aria-current] {
+  font-weight: 600;
+  /* road symbol: red casing with white centre dash */
+  background:
+    repeating-linear-gradient(90deg, #fff 0 8px, transparent 8px 14px) left calc(100% - 3px) / 100% 2px no-repeat,
+    linear-gradient(var(--road), var(--road)) left bottom / 100% 8px no-repeat,
+    var(--sheet);
+}
+.cats a[aria-current] span { text-shadow: 0 0 0 var(--road); }
+
+/* ---------- View headings ---------- */
+.view-title {
+  margin: 22px 0 10px;
+  font: 800 30px/1.02 var(--cond);
+}
+.count { margin: 10px 0 0; font: 500 15px/1.3 var(--cond); color: var(--ink-2); }
+
+/* ---------- Filters ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.seg { display: flex; flex-wrap: wrap; gap: 5px; width: 100%; }
+.seg button {
+  font: 600 15px/1 var(--cond);
+  padding: 7px 6px 8px;
+  box-shadow: inset 0 -4px 0 var(--s-line, transparent);
+  min-height: 34px;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1.5px solid var(--ink-2);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.toggle, .sort { font: 500 16px/1 var(--cond); display: inline-flex; align-items: center; gap: 6px; }
+.toggle input { width: 18px; height: 18px; margin: 0; accent-color: var(--road); }
+.sort select {
+  font: 500 16px/1 var(--cond);
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1.5px solid var(--ink-2);
+  border-radius: 2px;
+  padding: 5px 6px;
+}
+
+/* ---------- Route shields: one legend per trip format ---------- */
+[data-format], [data-tldr] { --s-line: var(--s-bg); }
+[data-format="evening"], [data-tldr="evening"] { --s-bg: var(--sea); --s-fg: #fff; }
+[data-format="half-day"], [data-tldr="half-day"] { --s-bg: #fff; --s-fg: var(--sea); --s-line: var(--sea); }
+[data-format="day"], [data-tldr="day"] { --s-bg: var(--road); --s-fg: #fff; }
+[data-format="overnight"], [data-tldr="overnight"] { --s-bg: var(--dune); --s-fg: var(--ink); }
+[data-format="2-nights"], [data-tldr="2-nights"] { --s-bg: var(--ink); --s-fg: var(--dune-l); }
+
+.fact-format {
+  display: inline-block;
+  font: 600 14px/1 var(--cond);
+  padding: 4px 8px 5px;
+  background: var(--s-bg);
+  color: var(--s-fg);
+  border: 1.5px solid #fff;
+  box-shadow: 0 0 0 1.5px var(--s-bg);
+  border-radius: 3px;
+  margin: 2px 4px 2px 2px;
+}
+.fact-format[data-format="evening"] { border-radius: 99px; padding-inline: 10px; }
+.fact-format[data-format="half-day"] { border-color: var(--sea); box-shadow: none; }
+.fact-format[data-format="overnight"],
+.fact-format[data-format="2-nights"] {
+  border: 0; box-shadow: none; border-radius: 0; padding-inline: 13px;
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 7px 100%, 0 50%);
+}
+
+/* seg buttons: outline until chosen, then the filled shield */
+.seg button[data-format=""] { --s-bg: var(--ink); --s-fg: var(--sheet); --s-line: transparent; }
+.seg button[aria-pressed="true"], .seg button[aria-selected="true"] {
+  background: var(--s-bg);
+  color: var(--s-fg);
+  border-color: var(--s-bg);
+  box-shadow: inset 0 0 0 1.5px #fff;
+}
+.seg button[data-format="half-day"][aria-pressed="true"],
+.seg button[data-tldr="half-day"][aria-selected="true"] { border-color: var(--sea); box-shadow: inset 0 0 0 1.5px var(--sea); }
+
+/* ---------- Gazetteer list ---------- */
+.list { margin-top: 10px; border-top: 2px solid var(--ink); }
+.item {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 2px 12px;
+  padding: 14px 4px 14px 2px;
+  border-bottom: 1px solid var(--sabkha);
+  color: inherit;
+  text-decoration: none;
+  background: rgba(242, 242, 234, .82);
+}
+.item:active { background: var(--sheet); }
+.item-icon {
+  grid-row: span 2;
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  font-size: 16px;
+  filter: grayscale(1);
+  border: 1.5px solid var(--sea);
+  border-radius: 50%;
+  background: #fff;
+}
+.item-main { display: block; min-width: 0; }
+.item-title { display: block; font: 600 20px/1.1 var(--cond); color: var(--ink); }
+.item-ru { display: block; font: italic 14px/1.35 var(--serif); color: var(--ink-2); }
+.item-ru:empty { display: none; }
+.item-verdict { display: block; margin-top: 3px; font: 15px/1.4 var(--serif); }
+.item-facts {
+  grid-column: 2;
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 4px 10px;
+  margin-top: 6px;
+  font: 500 14px/1.2 var(--cond);
+  color: var(--ink-2);
+}
+.fact-drive::before {
+  /* mini road symbol before the drive time */
+  content: "";
+  display: inline-block;
+  width: 16px; height: 6px;
+  margin-right: 5px;
+  vertical-align: 2px;
+  background: linear-gradient(90deg, #fff 0 5px, transparent 5px 9px, #fff 9px 14px, transparent 14px) center / 100% 2px no-repeat, var(--road);
+}
+.fact-emirate { font: italic 14px/1.2 var(--serif); color: var(--sea); }
+
+.item-trip { grid-template-columns: 1fr; }
+.item-trip .item-facts { grid-column: 1; }
+
+/* closed: survey hatching for restricted ground */
+.is-closed {
+  background: repeating-linear-gradient(-45deg, rgba(190, 42, 37, .13) 0 2px, transparent 2px 9px), rgba(242, 242, 234, .82);
+}
+.is-closed .item-title { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--road); }
+.flag { display: inline-block; margin-top: 6px; font: 600 14px/1.25 var(--cond); }
+.flag-closed { color: var(--road); }
+.flag-check { color: var(--ink); padding-left: 22px; position: relative; }
+.flag-check::before {
+  content: "!";
+  position: absolute; left: 0; top: -1px;
+  width: 16px; height: 16px;
+  display: grid; place-items: center;
+  font: 800 12px/1 var(--cond);
+  background: var(--dune);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  padding-top: 3px;
+}
+
+/* ---------- Detail ---------- */
+.detail { padding-top: 6px; }
+.crumb { margin: 16px 0 6px; font: 500 16px/1.2 var(--cond); }
+.crumb a { color: var(--sea); }
+.detail-title { margin: 0; font: 800 38px/1 var(--cond); color: var(--ink); }
+.detail-ru { margin: 4px 0 0; font: italic 17px/1.35 var(--serif); color: var(--ink-2); }
+.detail-verdict {
+  margin: 14px 0 0;
+  padding-left: 12px;
+  border-left: 4px solid var(--road);
+  font: italic 20px/1.38 var(--serif);
+  color: var(--sea);
+}
+.detail .flag { margin-top: 10px; }
+
+/* legend box with the atlas double frame */
+dl.facts {
+  margin: 18px 0 0;
+  padding: 4px 12px;
+  background: var(--sheet);
+  border: 4px double var(--ink);
+}
+dl.facts div {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--sabkha);
+}
+dl.facts div:last-child { border-bottom: 0; }
+dl.facts dt { font: 500 14px/1.3 var(--cond); color: var(--ink-2); padding-top: 2px; }
+dl.facts dd { margin: 0; font: 15px/1.4 var(--serif); }
+
+.map-link {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  font: 600 18px/1 var(--cond);
+  color: #fff;
+  background: var(--road);
+  text-decoration: none;
+  border: 1.5px solid #fff;
+  box-shadow: 0 0 0 1.5px var(--road);
+}
+.map-link::before {
+  /* grid-reference crosshair */
+  content: "";
+  width: 16px; height: 16px;
+  border: 2px solid #fff; border-radius: 50%;
+  background: linear-gradient(#fff, #fff) center / 2px 100% no-repeat, linear-gradient(#fff, #fff) center / 100% 2px no-repeat;
+}
+.map-link:focus-visible { outline-color: var(--ink); outline-offset: 4px; }
+
+/* ---------- Prose (markdown) ---------- */
+.prose { margin-top: 22px; max-width: 68ch; overflow-wrap: anywhere; }
+.prose > :first-child { margin-top: 0; }
+.prose p, .prose li { font-size: 16px; line-height: 1.6; }
+.prose h1 { margin: 16px 0 10px; font: 800 36px/1 var(--cond); }
+.prose h2 {
+  margin: 28px 0 8px;
+  padding-bottom: 4px;
+  font: 800 23px/1.1 var(--cond);
+  border-bottom: 2px solid var(--dune);
+}
+.prose ul { padding-left: 18px; list-style: none; }
+.prose ul > li { position: relative; margin: 6px 0; }
+.prose ul > li::before {
+  content: ""; position: absolute; left: -16px; top: .62em;
+  width: 7px; height: 7px; background: var(--road);
+}
+.prose ol { padding-left: 24px; }
+.prose ol > li::marker { font: 600 16px var(--cond); color: var(--road); }
+.prose strong { font-weight: 700; }
+.prose code { font: 600 15px var(--cond); background: var(--sabkha); padding: 0 4px; }
+.prose blockquote { margin: 16px 0; padding: 4px 0 4px 14px; border-left: 3px solid var(--sea); font-style: italic; color: var(--sea); }
+.prose hr { border: 0; border-top: 2px dashed var(--ink-2); margin: 24px 0; }
+
+.prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 12px 0 18px;
+  font-size: 14px;
+  line-height: 1.4;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+}
+.prose th {
+  font: 600 15px/1.2 var(--cond);
+  text-align: left;
+  color: var(--sheet);
+  background: var(--sea);
+  padding: 7px 8px;
+}
+.prose td { padding: 8px; vertical-align: top; border-top: 1px solid var(--sabkha); }
+.prose tbody tr:nth-child(even) { background: rgba(207, 208, 196, .35); }
+.prose table { overflow-wrap: break-word; }
+.prose td:first-child { font: 700 15px/1.3 var(--cond); color: var(--road); white-space: nowrap; }
+.prose td a { font-weight: 700; }
+
+.sources { margin-top: 28px; padding-top: 10px; border-top: 2px solid var(--ink); font: 500 14px/1.4 var(--cond); color: var(--ink-2); }
+.sources p { margin: 0 0 6px; }
+.sources ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+
+/* ---------- Short / trips / guides ---------- */
+.tldr-group h3 { display: none; }
+.tldr-group h4 { margin: 24px 0 8px; font: 800 21px/1.1 var(--cond); }
+.trip-links, .guide-list { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+.trip-links li, .guide-list li { border-bottom: 1px solid var(--sabkha); background: rgba(242, 242, 234, .82); }
+.trip-links a, .guide-list a {
+  display: block;
+  padding: 12px 6px;
+  font: 600 19px/1.2 var(--cond);
+  color: var(--ink);
+  text-decoration: none;
+}
+.trip-links a::before, .guide-list a::before {
+  content: "";
+  display: inline-block;
+  width: 9px; height: 9px;
+  margin-right: 10px;
+  vertical-align: 2px;
+  background: var(--road);
+}
+
+/* ---------- Imprint ---------- */
+.site-foot {
+  padding: 14px 12px 32px;
+  font: italic 13px/1.5 var(--serif);
+  color: var(--ink-2);
+}
+.site-foot p { margin: 0; padding-top: 10px; border-top: 1px solid var(--ink-2); }
+
+@media (min-width: 700px) {
+  .site-title { font-size: 44px; }
+  .site-sub { font-size: 16px; }
+  .sheet { grid-template-columns: 1fr 52%; padding: 18px; }
+  .detail-title { font-size: 52px; }
+  .view-title { font-size: 38px; }
+}
+
+@media (hover: hover) {
+  .item:hover { background: var(--sheet); }
+  .item:hover .item-title { color: var(--road); }
+  .cats a:hover, .tabs a:not([aria-current]):hover { background: var(--shallow); }
+  .seg button:hover { border-color: var(--ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Legend symbols per category (replace the emoji) ---------- */
+.cats a[href$="/parks"], .crumb a[href$="/parks"], #app:has(.cats a[aria-current][href$="/parks"]) { --sym-bg: radial-gradient(circle, var(--road) 0 2px, transparent 2.5px 4px, var(--road) 4.5px 6.5px, transparent 7px); --sym-w: 14px; --sym-h: 14px; }
+.cats a[href$="/landmarks"], .crumb a[href$="/landmarks"], #app:has(.cats a[aria-current][href$="/landmarks"]) { --sym-bg: var(--ink); --sym-w: 10px; --sym-h: 17px; --sym-clip: polygon(42% 0, 58% 0, 66% 78%, 100% 100%, 0 100%, 34% 78%); }
+.cats a[href$="/museums"], .crumb a[href$="/museums"], #app:has(.cats a[aria-current][href$="/museums"]) { --sym-bg: var(--sea); --sym-w: 15px; --sym-h: 14px; --sym-clip: polygon(50% 0, 100% 34%, 100% 100%, 64% 100%, 64% 62%, 36% 62%, 36% 100%, 0 100%, 0 34%); }
+.cats a[href$="/heritage"], .crumb a[href$="/heritage"], #app:has(.cats a[aria-current][href$="/heritage"]) { --sym-bg: var(--dune); --sym-w: 15px; --sym-h: 14px; --sym-clip: polygon(0 0, 22% 0, 22% 24%, 39% 24%, 39% 0, 61% 0, 61% 24%, 78% 24%, 78% 0, 100% 0, 100% 100%, 0 100%); }
+.cats a[href$="/nature"], .crumb a[href$="/nature"], #app:has(.cats a[aria-current][href$="/nature"]) { --sym-bg: radial-gradient(circle, var(--oasis) 0 4px, transparent 4.5px), radial-gradient(circle, transparent 0 5.5px, var(--oasis) 6px 7px, transparent 7.5px); --sym-w: 15px; --sym-h: 15px; }
+.cats a[href$="/mountains"], .crumb a[href$="/mountains"], #app:has(.cats a[aria-current][href$="/mountains"]) { --sym-bg: var(--ink); --sym-w: 16px; --sym-h: 13px; --sym-clip: polygon(36% 0, 58% 44%, 70% 26%, 100% 100%, 0 100%); }
+.cats a[href$="/desert"], .crumb a[href$="/desert"], #app:has(.cats a[aria-current][href$="/desert"]) { --sym-bg: var(--dune); --sym-w: 17px; --sym-h: 9px; --sym-r: 60% 40% 0 0 / 100% 100% 0 0; }
+.cats a[href$="/sea"], .crumb a[href$="/sea"], #app:has(.cats a[aria-current][href$="/sea"]) { --sym-bg: repeating-linear-gradient(var(--sea) 0 2.5px, transparent 2.5px 5px); --sym-w: 16px; --sym-h: 12px; --sym-r: 2px; }
+.cats a[href$="/local"], .crumb a[href$="/local"], #app:has(.cats a[aria-current][href$="/local"]) { --sym-bg: var(--road); --sym-w: 13px; --sym-h: 13px; --sym-clip: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.cats a[href$="/adrenaline"], .crumb a[href$="/adrenaline"], #app:has(.cats a[aria-current][href$="/adrenaline"]) { --sym-bg: var(--road); --sym-w: 12px; --sym-h: 17px; --sym-clip: polygon(62% 0, 6% 58%, 44% 58%, 30% 100%, 94% 38%, 56% 38%); }
+
+.cats a::before, .crumb::before, .view-cat::before,
+#app:has(.cats a[aria-current]) .item-icon::before {
+  content: "";
+  flex: none;
+  width: var(--sym-w, 12px);
+  height: var(--sym-h, 12px);
+  background: var(--sym-bg, var(--ink));
+  border-radius: var(--sym-r, 0);
+  clip-path: var(--sym-clip, none);
+}
+.cats a span { display: none; }
+#app:has(.cats a[aria-current]) .item-icon { font-size: 0; filter: none; }
+/* titles carry the emoji as text: emoji + space is 1.18em, pushed out of a clipped box,
+   the legend symbol is drawn by the parent instead */
+.view-cat, .crumb { position: relative; }
+.view-cat .view-title, .crumb a { overflow: hidden; text-indent: -1.19em; }
+.view-cat .view-title { margin-left: 32px; }
+.view-cat::before { position: absolute; left: 2px; top: 7px; scale: 1.45; transform-origin: left top; }
+.crumb { padding-left: 22px; }
+.crumb a { display: inline-block; vertical-align: top; }
+.crumb::before { position: absolute; left: 2px; top: 50%; translate: 0 -50%; }
